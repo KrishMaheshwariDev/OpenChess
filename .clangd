@@ -1,0 +1,17 @@
+CompileFlags:
+  CompilationDatabase: build
+
+Diagnostics:
+  UnusedIncludes: Strict
+
+Completion:
+  AllScopes: true
+
+InlayHints:
+  Enabled: No
+
+Hover:
+  ShowAKA: true
+
+Index:
+  Background: Build
