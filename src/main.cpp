@@ -1,19 +1,18 @@
-#include <raylib.h>
+#include "UI/boardUI.hpp"
+#include "engine/Board.hpp"
+#include "raylib.h"
 
 int main()
 {
-    InitWindow(800, 600, "OpenChess");
+    UI game(1200, 900, 700, 700, "OpenChess");
+    Board board;
 
+    game.openWindow();
+    game.loadTexture();
     while (!WindowShouldClose())
     {
-        BeginDrawing();
-
-        ClearBackground(RAYWHITE);
-
-        EndDrawing();
+        game.drawBoard(board);
     }
-
-    CloseWindow();
-
+    game.closeWindow();
     return 0;
 }
