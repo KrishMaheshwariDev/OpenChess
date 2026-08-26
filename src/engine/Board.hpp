@@ -26,4 +26,6 @@ class Board
 public:
     Board();
     ~Board() = default;
+
+    BitBoard get_bitboard();
 };

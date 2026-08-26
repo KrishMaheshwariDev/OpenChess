@@ -2,6 +2,7 @@
 
 #include "../engine/Board.hpp"
 
+#include <cstdint>
 #include <raylib.h>
 
 class UI
@@ -12,8 +13,7 @@ private:
     int screenHeight;
     int board_width;
     int board_height;
-    int square_width;
-    int square_height;
+    int square_size;
     int offsetX;
     int offsetY;
     const char* name;
@@ -45,5 +45,6 @@ public:
     void loadTexture();
     void closeWindow();
 
-    void drawBoard(Board board);
+    void drawBoard(Board board, bool is_player_black);
+    void renderPieces(uint64_t bitboard, Texture2D texture, bool is_player_black);
 };

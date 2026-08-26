@@ -18,3 +18,8 @@ Board::Board()
     bitboard.white_queen = 0x00000000000010ULL;
     bitboard.white_king = 0x00000000000008ULL;
 }
+
+BitBoard Board::get_bitboard()
+{
+    return bitboard;
+}

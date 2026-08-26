@@ -12,8 +12,7 @@ UI::UI(int s_width, int s_height, int b_width, int b_height, const char* name)
     board_width = b_width;
     name = name;
 
-    square_width = board_width / col;
-    square_height = board_height / row;
+    square_size = board_width / col;
     offsetX = (screenWidth - board_width) / 2;
     offsetY = (screenHeight - board_height) / 2;
 }
@@ -42,7 +41,7 @@ void UI::closeWindow()
     CloseWindow();
 }
 
-void UI::drawBoard(Board board)
+void UI::drawBoard(Board board, bool is_player_black)
 {
     BeginDrawing();
     ClearBackground(bg_color);
@@ -54,11 +53,27 @@ void UI::drawBoard(Board board)
         {
             // Alternate colors: (x+y) even → WHITE, odd → Gray
             Color color = ((x + y) % 2 == 0) ? WHITE : GRAY;
-            DrawRectangle(offsetX + x * square_width,
-                          offsetY + y * square_height,
-                          square_width,
-                          square_height,
+            DrawRectangle(offsetX + x * square_size,
+                          offsetY + y * square_size,
+                          square_size,
+                          square_size,
                           color);
+
+            // draw all the bitboards, total 12 bitboards
+            // black peices
+            renderPieces(board.get_bitboard().black_pawns, black_pawn, is_player_black);
+            renderPieces(board.get_bitboard().black_rooks, black_rook, is_player_black);
+            renderPieces(board.get_bitboard().black_knights, black_knight, is_player_black);
+            renderPieces(board.get_bitboard().black_bishops, black_bishop, is_player_black);
+            renderPieces(board.get_bitboard().black_queen, black_queen, is_player_black);
+            renderPieces(board.get_bitboard().black_king, black_king, is_player_black);
+
+            renderPieces(board.get_bitboard().white_pawns, white_pawn, is_player_black);
+            renderPieces(board.get_bitboard().white_rooks, white_rook, is_player_black);
+            renderPieces(board.get_bitboard().white_knights, white_knight, is_player_black);
+            renderPieces(board.get_bitboard().white_bishops, white_bishop, is_player_black);
+            renderPieces(board.get_bitboard().white_queen, white_queen, is_player_black);
+            renderPieces(board.get_bitboard().white_king, white_king, is_player_black);
         }
     }
     EndDrawing();
@@ -79,4 +94,24 @@ void UI::loadTexture()
     black_bishop = LoadTexture("../assets/pieces-basic-png/black-bishop.png");
     black_queen = LoadTexture("../assets/pieces-basic-png/black-queen.png");
     black_king = LoadTexture("../assets/pieces-basic-png/black-king.png");
+}
+
+void UI::renderPieces(uint64_t bitboard, Texture2D texture, bool is_player_black)
+{
+    for (int i = 0; i < 64; i++)
+    {
+        if ((bitboard >> i) & 1ULL)
+        {
+            int x = i % 8;
+            int y = i / 8;
+            if (!is_player_black)
+            {
+                y = 7 - y;
+            }
+            int posX = offsetX + (x * square_size);
+            int posY = offsetY + (y * square_size);
+
+            DrawTextureEx(texture, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+    }
 }
