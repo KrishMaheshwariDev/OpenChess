@@ -20,7 +20,7 @@ UI::UI(int s_width, int s_height, int b_width, int b_height, const char* name)
 void UI::openWindow()
 {
     InitWindow(screenWidth, screenHeight, "OpenChess");
-    SetTargetFPS(30);
+    // SetTargetFPS(30);
 }
 
 void UI::closeWindow()
@@ -61,19 +61,7 @@ void UI::drawBoard(Board board, bool is_player_black)
 
             // draw all the bitboards, total 12 bitboards
             // black peices
-            renderPieces(board.get_bitboard().black_pawns, black_pawn, is_player_black);
-            renderPieces(board.get_bitboard().black_rooks, black_rook, is_player_black);
-            renderPieces(board.get_bitboard().black_knights, black_knight, is_player_black);
-            renderPieces(board.get_bitboard().black_bishops, black_bishop, is_player_black);
-            renderPieces(board.get_bitboard().black_queen, black_queen, is_player_black);
-            renderPieces(board.get_bitboard().black_king, black_king, is_player_black);
-
-            renderPieces(board.get_bitboard().white_pawns, white_pawn, is_player_black);
-            renderPieces(board.get_bitboard().white_rooks, white_rook, is_player_black);
-            renderPieces(board.get_bitboard().white_knights, white_knight, is_player_black);
-            renderPieces(board.get_bitboard().white_bishops, white_bishop, is_player_black);
-            renderPieces(board.get_bitboard().white_queen, white_queen, is_player_black);
-            renderPieces(board.get_bitboard().white_king, white_king, is_player_black);
+            // renderPieces(board.get_bitboard(), is_player_black);
         }
     }
     EndDrawing();
@@ -96,22 +84,65 @@ void UI::loadTexture()
     black_king = LoadTexture("../assets/pieces-basic-png/black-king.png");
 }
 
-void UI::renderPieces(uint64_t bitboard, Texture2D texture, bool is_player_black)
+void UI::renderPieces(BitBoard* bitboard, bool is_player_black)
 {
     for (int i = 0; i < 64; i++)
     {
-        if ((bitboard >> i) & 1ULL)
+        int x = i % 8;
+        int y = i / 8;
+        if (!is_player_black)
         {
-            int x = i % 8;
-            int y = i / 8;
-            if (!is_player_black)
-            {
-                y = 7 - y;
-            }
-            int posX = offsetX + (x * square_size);
-            int posY = offsetY + (y * square_size);
-
-            DrawTextureEx(texture, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+            y = 7 - y;
+        }
+        int posX = offsetX + (x * square_size);
+        int posY = offsetY + (y * square_size);
+        if ((bitboard->white_pawns >> i) & 1ULL)
+        {
+            DrawTextureEx(white_pawn, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->white_rooks >> i) & 1ULL)
+        {
+            DrawTextureEx(white_rook, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->white_knights >> i) & 1ULL)
+        {
+            DrawTextureEx(white_knight, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->white_bishops >> i) & 1ULL)
+        {
+            DrawTextureEx(white_bishop, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->white_queen >> i) & 1ULL)
+        {
+            DrawTextureEx(white_queen, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->white_king >> i) & 1ULL)
+        {
+            DrawTextureEx(white_king, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->black_pawns >> i) & 1ULL)
+        {
+            DrawTextureEx(black_pawn, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->black_rooks >> i) & 1ULL)
+        {
+            DrawTextureEx(black_rook, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->black_knights >> i) & 1ULL)
+        {
+            DrawTextureEx(black_knight, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->black_bishops >> i) & 1ULL)
+        {
+            DrawTextureEx(black_bishop, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->black_queen >> i) & 1ULL)
+        {
+            DrawTextureEx(black_queen, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
+        }
+        else if ((bitboard->black_king >> i) & 1ULL)
+        {
+            DrawTextureEx(black_king, {(float)posX, (float)posY}, 0.0, 0.7, WHITE);
         }
     }
 }

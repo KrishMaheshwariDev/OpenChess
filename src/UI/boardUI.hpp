@@ -2,7 +2,6 @@
 
 #include "../engine/Board.hpp"
 
-#include <cstdint>
 #include <raylib.h>
 
 class UI
@@ -46,5 +45,5 @@ public:
     void closeWindow();
 
     void drawBoard(Board board, bool is_player_black);
-    void renderPieces(uint64_t bitboard, Texture2D texture, bool is_player_black);
+    void renderPieces(BitBoard* bitboard, bool is_player_black);
 };
