@@ -27,5 +27,5 @@ public:
     Board();
     ~Board() = default;
 
-    BitBoard* get_bitboard();
+    BitBoard get_bitboard();
 };

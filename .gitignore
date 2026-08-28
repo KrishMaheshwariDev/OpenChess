@@ -1,3 +1,7 @@
 
 # hide the build folder at any cost... go make yours
 build/
+.vscode/
+
+build-mingw/
+build-ninja/

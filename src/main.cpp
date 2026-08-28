@@ -4,16 +4,16 @@
 
 int main()
 {
-    UI game(1200, 900, 700, 700, "OpenChess");
+    UI window(1200, 900, 700, 700, "OpenChess");
     Board board;
-    bool is_player_black = true;
+    bool is_player_black = false;
 
-    game.openWindow();
-    game.loadTexture();
+    window.openWindow();
+    window.loadTexture();
     while (!WindowShouldClose())
     {
-        game.drawBoard(board, is_player_black);
+        window.drawBoard(&board, is_player_black);
     }
-    game.closeWindow();
+    window.closeWindow();
     return 0;
 }

@@ -5,30 +5,28 @@ project(OpenChess)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include(FetchContent)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-FetchContent_Declare(
-    raylib
-    GIT_REPOSITORY https://github.com/raysan5/raylib.git
-    GIT_TAG 5.5
+# --- Add raylib (choose one approach) ---
+# Option A: If raylib is installed system-wide (MSYS2, apt, brew, etc.)
+find_package(raylib REQUIRED)
+
+# Option B: If raylib is added as a git submodule in external/raylib
+# add_subdirectory(external/raylib)
+
+# --- Define your executable ---
+add_executable(OpenChess
+    src/main.cpp
+    src/UI/boardUI.cpp
+    src/engine/Board.cpp
 )
 
-FetchContent_MakeAvailable(raylib)
-
-add_executable(OpenChess)
-
-target_sources(OpenChess
+# --- Include directories ---
+target_include_directories(OpenChess
     PRIVATE
-        src/main.cpp
-        src/UI/boardUI.cpp
-        src/engine/Board.cpp
+        src/UI
+        src/engine
 )
 
-target_include_directories(
-    OpenChess
-    PRIVATE
-    src/UI/boardUI.hpp
-    src/engine/Board.hpp
-)
-
+# --- Link raylib ---
 target_link_libraries(OpenChess PRIVATE raylib)

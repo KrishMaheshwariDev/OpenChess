@@ -19,7 +19,7 @@ Board::Board()
     bitboard.white_king = 0x00000000000008ULL;
 }
 
-BitBoard* Board::get_bitboard()
+BitBoard Board::get_bitboard()
 {
-    return &bitboard;
+    return bitboard;
 }
